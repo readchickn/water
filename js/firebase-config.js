@@ -1,12 +1,12 @@
-// Paste your Firebase web-app configuration here.
+// Firebase web-app configuration for Water Quality Academy.
 // Firebase Authentication: Email/Password
-// Firestore: create a database and deploy firestore.rules from this repository.
+// Firestore: (default) database, production mode; rules in firestore.rules.
 export const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyC0IXS_LHYKyC4zN7FrBMvCnQVXPbCvCao",
+  authDomain: "waterqualityacademy.firebaseapp.com",
+  projectId: "waterqualityacademy",
+  storageBucket: "waterqualityacademy.firebasestorage.app",
+  messagingSenderId: "324248995671",
+  appId: "1:324248995671:web:2263126f2963557856e012"
 };
 export const firebaseEnabled = !Object.values(firebaseConfig).some(v => String(v).includes("YOUR_"));
