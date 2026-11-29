@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b3a">
+  <meta name="description" content="Water Quality Academy — interactive Science Olympiad Division C study platform for 2027.">
+  <title>Water Quality Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="dashboard">
+        <span class="brand-mark">WQ</span><span><b>Water Quality</b><small>ACADEMY · 2027</small></span>
+      </a>
+      <div class="nav-label">STUDY SPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="learn"><span>▤</span> Learn</button>
+        <button class="nav-item" data-view="practice"><span>◎</span> Quick practice</button>
+        <button class="nav-item" data-view="species"><span>◉</span> Species lab</button>
+        <button class="nav-item" data-view="flashcards"><span>▣</span> Flashcards</button>
+        <button class="nav-item" data-view="exam"><span>◷</span> Exam simulator</button>
+      </nav>
+      <div class="nav-label">TOOLS</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-view="calculators"><span>∑</span> Calculations</button>
+        <button class="nav-item" data-view="data-lab"><span>⌁</span> Data interpretation</button>
+        <button class="nav-item" data-view="progress"><span>▥</span> Progress & review</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sync-card"><span class="sync-dot" id="syncDot"></span><div><b id="syncLabel">Device progress</b><small id="syncSub">Local save active</small></div></div>
+        <button class="profile-button" id="accountButton"><span class="avatar" id="avatar">G</span><span><b id="profileName">Guest learner</b><small id="profileStatus">Sign in to sync</small></span><span class="more">⋯</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Water Quality Academy <span>/</span> <b id="pageCrumb">Overview</b></div>
+        <div class="top-actions"><span class="date-chip">2027 SEASON</span><button class="icon-button" id="themeButton" title="Toggle theme">◐</button></div>
+      </header>
+      <div class="content" id="appContent"></div>
+      <footer>Water Quality Academy <span>·</span> Independent study companion for Science Olympiad Division C</footer>
+    </main>
+  </div>
+
+  <dialog id="accountDialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Close">×</button></form>
+    <div class="modal-heading"><span class="eyebrow">YOUR ACCOUNT</span><h2>Sync your progress</h2><p>Use an email and password to save your learning history across devices.</p></div>
+    <div id="accountMessage" class="notice">Cloud sync requires your Firebase project configuration. Local progress works without an account.</div>
+    <label>Email address<input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"></label>
+    <label>Password<input id="authPassword" type="password" placeholder="At least 6 characters" autocomplete="current-password"></label>
+    <div class="button-row"><button class="button primary" id="signInButton" type="button">Sign in</button><button class="button secondary" id="signUpButton" type="button">Create account</button></div>
+    <button class="text-button" id="signOutButton" type="button">Sign out</button>
+  </dialog>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
