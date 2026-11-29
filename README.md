@@ -69,3 +69,8 @@ README.md
 ## License
 
 Study content assembled for personal educational use. Review the licenses and attribution requirements for any third-party photographs before redistribution.
+
+
+## Expanded lesson reader
+
+Each of the 39 lessons now includes several explanatory paragraphs, a dedicated Vocabulary tab with key terms and definitions, and browser-based Read aloud, Pause/Resume, and Stop controls. Read aloud uses the learner's browser speech synthesis voices; voice availability and pronunciation vary by browser and device. No audio files or external text-to-speech service are required.
