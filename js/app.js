@@ -34,9 +34,52 @@ $("#accountButton").onclick=()=>$("#accountDialog").showModal();
 function render(){({events:renderEvents,dashboard:renderDashboard,learn:renderLearn,practice:renderPractice,species:renderSpecies,flashcards:renderFlashcards,exam:renderExam,calculators:renderCalculators,"data-lab":renderDataLab,progress:renderProgress}[currentView]||renderDashboard)();}
 function renderEvents(){
  const selected=new Set(state.selectedEvents||["water"]);
- content.innerHTML=`<div class="page-intro"><div class="eyebrow">PERSONALIZE YOUR STUDY SPACE</div><h1>Choose your events.</h1><p>Select every Science Olympiad event you are preparing for. You can study multiple events during the same session, and change your selection whenever you want.</p></div><div class="grid event-select-grid">${EVENT_CATALOG.map(([id,name,icon])=>`<label class="event-select-card ${selected.has(id)?"selected":""}"><input type="checkbox" data-event-choice="${id}" ${selected.has(id)?"checked":""}><span class="event-select-icon">${icon}</span><span class="event-select-name">${name}</span><span class="event-select-status">${EVENT_READY.has(id)?"Study content available":"Starter pack identified · content not imported yet"}</span></label>`).join("")}</div><div class="event-select-footer"><span id="eventSelectionCount">${selected.size} events selected</span><button class="button primary" id="saveEventSelection">Save my events</button></div><p class="event-source-note">Water Quality is currently the only event with an imported curriculum and question bank. The other event spaces will remain clearly marked until their 2027 starter-pack materials are added.</p>`;
- content.querySelectorAll("[data-event-choice]").forEach(input=>input.addEventListener("change",()=>{const card=input.closest(".event-select-card");card.classList.toggle("selected",input.checked);$("#eventSelectionCount").textContent=content.querySelectorAll("[data-event-choice]:checked").length+" events selected";}));
+ content.innerHTML=`<div class="page-intro"><div class="eyebrow">PERSONALIZE YOUR STUDY SPACE</div><h1>Choose your events.</h1><p>Select every Science Olympiad event you are preparing for. You can study multiple events during the same session, and change your selection whenever you want.</p></div><div class="grid event-select-grid">${EVENT_CATALOG.map(([id,name,icon])=>`<label class="event-select-card ${selected.has(id)?"selected":""}"><input type="checkbox" data-event-choice="${id}" ${selected.has(id)?"checked":""}><span class="event-select-icon">${icon}</span><span class="event-select-name">${name}</span><span class="event-select-status">${EVENT_READY.has(id)?"Study content available":"Starter pack identified · upload its 2027 PDF below"}</span></label>`).join("")}</div><div class="event-select-footer"><span id="eventSelectionCount">${selected.size} events selected</span><button class="button primary" id="saveEventSelection">Save my events</button></div><section class="panel upload-panel"><div class="panel-head"><div><h2>Upload your starter packs</h2><p>Attach each 2027 event PDF to its matching event. Text is extracted in your browser for later study-material building.</p></div><span class="tag">PDF UPLOAD</span></div><div class="upload-notice">Files stay in this browser on this device. They are not sent to a server or shared with other users. Keep the tab open while a large PDF is being processed.</div><div class="starter-upload-list">${EVENT_CATALOG.map(([id,name,icon])=>`<div class="starter-upload-row"><div class="starter-upload-title"><span>${icon}</span><div><b>${name}</b><small id="upload-status-${id}">No starter pack uploaded in this browser yet</small></div></div><label class="button secondary upload-button">Choose PDF<input type="file" accept="application/pdf,.pdf" data-starter-upload="${id}" hidden></label></div>`).join("")}</div><div id="uploadProgress" class="upload-progress" aria-live="polite"></div></section><p class="event-source-note">Uploading a PDF stores its extracted text locally. It does not automatically publish the PDF or create lessons; the extracted content can be reviewed and turned into event-specific study materials in a later step.</p>`;
+ content.querySelectorAll("[data-event-choice]").forEach(input=>input.addEventListener("change",()=>{input.closest(".event-select-card").classList.toggle("selected",input.checked);$("#eventSelectionCount").textContent=content.querySelectorAll("[data-event-choice]:checked").length+" events selected";}));
  $("#saveEventSelection").onclick=()=>{const choices=[...content.querySelectorAll("[data-event-choice]:checked")].map(x=>x.dataset.eventChoice);if(!choices.length){$("#eventSelectionCount").textContent="Select at least one event.";return;}state.selectedEvents=choices;saveState();setView("dashboard");};
+ content.querySelectorAll("[data-starter-upload]").forEach(input=>input.addEventListener("change",()=>handleStarterUpload(input.dataset.starterUpload,input.files?.[0])));
+ loadStarterPackStatuses();
+}
+const STARTER_DB="wqa-starter-packs-v1";
+function openStarterDB(){
+ return new Promise((resolve,reject)=>{const req=indexedDB.open(STARTER_DB,1);req.onupgradeneeded=()=>req.result.createObjectStore("packs",{keyPath:"eventId"});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+}
+async function saveStarterPack(record){
+ const db=await openStarterDB();
+ await new Promise((resolve,reject)=>{const tx=db.transaction("packs","readwrite");tx.objectStore("packs").put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+ db.close();
+}
+async function getStarterPack(eventId){
+ const db=await openStarterDB();
+ const value=await new Promise((resolve,reject)=>{const req=db.transaction("packs").objectStore("packs").get(eventId);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});
+ db.close();return value;
+}
+async function loadStarterPackStatuses(){
+ for(const [id,name] of EVENT_CATALOG){
+  try{const pack=await getStarterPack(id);const label=$("#upload-status-"+id);if(label&&pack)label.textContent=`${pack.fileName} · ${pack.pageCount} pages · text saved on this device`;}catch{}
+ }
+}
+async function handleStarterUpload(eventId,file){
+ const status=$("#uploadProgress");const label=$("#upload-status-"+eventId);
+ if(!file)return;
+ if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){status.textContent="Please choose a PDF file.";return;}
+ status.textContent=`Loading ${file.name}…`;
+ try{
+  const pdfjs=await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+  const bytes=await file.arrayBuffer();
+  const pdf=await pdfjs.getDocument({data:bytes}).promise;
+  let pages=[];
+  for(let pageNum=1;pageNum<=pdf.numPages;pageNum++){
+   const page=await pdf.getPage(pageNum);const textContent=await page.getTextContent();
+   pages.push({page:pageNum,text:textContent.items.map(item=>item.str).join(" ")});
+   if(pageNum%10===0)status.textContent=`Extracting ${file.name}: page ${pageNum} of ${pdf.numPages}…`;
+  }
+  const text=pages.map(p=>`[Page ${p.page}]\n${p.text}`).join("\n\n");
+  await saveStarterPack({eventId,fileName:file.name,fileSize:file.size,pageCount:pdf.numPages,uploadedAt:Date.now(),pages,text});
+  if(label)label.textContent=`${file.name} · ${pdf.numPages} pages · text saved on this device`;
+  status.textContent=`Saved ${file.name}. Extracted ${text.length.toLocaleString()} characters from ${pdf.numPages} pages. Pages containing only scanned images may need OCR and won't produce searchable text.`;
+ }catch(error){console.error(error);status.textContent=`Couldn't process ${file.name}: ${error.message||"PDF processing failed"}. Try a smaller PDF or a text-based PDF.`;}
 }
 function eventSelectionPanel(){
  const selected=(state.selectedEvents||["water"]).map(id=>EVENT_CATALOG.find(e=>e[0]===id)).filter(Boolean);
