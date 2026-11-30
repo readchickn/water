@@ -54,3 +54,17 @@ body.dark{--ink:#e5eff0;--muted:#9aafb4;--line:#29434c;--bg:#10232c;--card:#1831
 .topbar{padding:0 28px}
 @media(max-height:700px){.brand{padding-bottom:10px}.nav-label{padding-top:7px}.nav-item{min-height:30px;padding-top:6px;padding-bottom:6px}.sidebar-bottom{padding-top:5px}.sync-card{display:none}}
 @media(max-width:700px){.topbar{padding:0 12px}.account-top{padding:7px 9px;font-size:9px}.breadcrumb{font-size:10px}}
+
+.atlas-curriculum{margin:26px 0 18px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.atlas-curriculum>h2{margin:7px 0}.atlas-curriculum>p{max-width:780px}
+.atlas-unit{margin:9px 0;border:1px solid var(--line);border-radius:11px;background:var(--card);overflow:hidden}
+.atlas-unit summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
+.atlas-unit summary::-webkit-details-marker{display:none}
+.atlas-unit-number{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:var(--teal2);color:var(--teal);font:800 11px Manrope}
+.atlas-unit summary b{display:block;font-size:12px}.atlas-unit summary small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.atlas-chevron{margin-left:auto;color:var(--teal);font-size:18px}
+.atlas-unit[open] .atlas-chevron{transform:rotate(45deg)}
+.atlas-unit ol{margin:0;padding:0 24px 18px 62px}
+.atlas-unit li{padding:6px 0 6px 4px;color:var(--ink);font-size:12px;line-height:1.65}
+body.dark .atlas-curriculum{background:#142c35}
+body.dark .atlas-unit{background:#18313b}
