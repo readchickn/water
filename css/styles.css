@@ -36,3 +36,21 @@ body.dark{--ink:#e5eff0;--muted:#9aafb4;--line:#29434c;--bg:#10232c;--card:#1831
 
 /* Multi-event study workspaces */
 .event-study-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.event-study-card{min-height:190px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.event-study-icon{font-size:27px}.event-study-card h3{margin:0}.event-study-card p{font-size:11px;line-height:1.6;color:var(--muted);flex:1}.event-study-card .tag{margin-top:auto}@media(max-width:900px){.event-study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.event-study-grid{grid-template-columns:1fr}}
+
+/* SciOly Atlas refresh: compact, scrollable navigation and persistent account access */
+.sidebar{padding:18px 14px 13px}
+.brand{padding:0 8px 18px;flex-shrink:0}
+.nav-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:3px;scrollbar-width:thin;scrollbar-color:#3b6370 transparent}
+.nav-label{padding:10px 11px 6px}
+.nav-list{gap:2px}
+.nav-item{padding:8px 11px;font-size:11px;min-height:34px}
+.nav-item span{font-size:15px}
+.sidebar-bottom{flex-shrink:0;padding-top:10px}
+.sync-card{padding:8px;margin-bottom:7px}
+.profile-mini{display:flex;align-items:center;gap:9px;padding:3px 6px}
+.profile-mini b{display:block;color:#edf6f7;font-size:10px}
+.profile-mini small{display:block;color:#91aab2;font-size:9px;margin-top:3px}
+.account-top{padding:8px 12px;font-size:10px;white-space:nowrap}
+.topbar{padding:0 28px}
+@media(max-height:700px){.brand{padding-bottom:10px}.nav-label{padding-top:7px}.nav-item{min-height:30px;padding-top:6px;padding-bottom:6px}.sidebar-bottom{padding-top:5px}.sync-card{display:none}}
+@media(max-width:700px){.topbar{padding:0 12px}.account-top{padding:7px 9px;font-size:9px}.breadcrumb{font-size:10px}}
